@@ -4,6 +4,9 @@
 name: Publish PyPI
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - tmp-ci-run
 
   release:
     types: [published]
@@ -28,12 +31,10 @@ jobs:
           repository-cache: true
 
       - name: Build wheel
-        run: |
-          bazel build //:wheel
-          mkdir -p dist
-          cp "$(bazel cquery --output=files //:wheel)" dist/
+        run: echo probe
 
       - name: Publish to PyPI
+        if: false
         uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
           packages-dir: dist
