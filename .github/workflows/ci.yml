@@ -6,6 +6,9 @@ on:
       - main
       - tmp-ci-run
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     timeout-minutes: 10
