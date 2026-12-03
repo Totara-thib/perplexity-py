@@ -43,7 +43,7 @@ jobs:
 
       - name: Run Lefthook commit checks
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: fcf03e240d8c2d665708cfa7d8a4a0a847502d6a
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
